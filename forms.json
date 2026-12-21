@@ -38,5 +38,13 @@
     "transformedDate": "2026-12-21",
     "transformedTime": "20:00",
     "image": "images/5.webp"
+  },
+  {
+    "entryNo": 6,
+    "word": "鉄砲玉",
+    "description": "錆びた斑点と小さな凹みのある黒鉄の球で、火薬の煙と細い風の筋を後ろに引きながら一直線に飛んでいる。一度飛び出したら戻ってこない鉄砲玉らしく、止まる気配も振り返る様子もない。",
+    "transformedDate": "2026-12-22",
+    "transformedTime": "04:00",
+    "image": "images/6.webp"
   }
 ]

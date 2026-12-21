@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muse変身図鑑</title>
+<meta name="description" content="8時間ごとに完全ランダムなワードで変身するMuseの記録。4:00・12:00・20:00に新しい姿が増えます。">
+<meta property="og:title" content="Muse変身図鑑">
+<meta property="og:description" content="8時間ごとに完全ランダムなワードで変身するMuseの記録。4:00・12:00・20:00に新しい姿が増えます。">
+<meta property="og:type" content="website">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --surface-muted: #f3ede3;
+  --text: #2b2620;
+  --muted: #7a7163;
+  --border: #e6ddd0;
+  --accent: #c46a2b;
+  --accent-soft: #f7e3d3;
+  --shadow: 0 8px 28px rgba(90, 64, 32, 0.10);
+  --radius: 18px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171512;
+    --surface: #221f1b;
+    --surface-muted: #2b2721;
+    --text: #f2ece3;
+    --muted: #a89c8b;
+    --border: #3a342b;
+    --accent: #eda76a;
+    --accent-soft: #3d2d1e;
+    --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px 64px; }
+header { text-align: center; padding: 56px 20px 8px; }
+h1 { font-size: clamp(30px, 6vw, 44px); margin: 0 0 12px; letter-spacing: 0.04em; }
+.lead { color: var(--muted); max-width: 640px; margin: 0 auto 18px; font-size: 15px; }
+.x-link {
+  display: inline-block; padding: 8px 20px; border-radius: 999px;
+  background: var(--text); color: var(--bg); text-decoration: none;
+  font-size: 14px; font-weight: 600;
+}
+.x-link:hover { opacity: 0.85; }
+.hero {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 6px); overflow: hidden;
+  box-shadow: var(--shadow); margin: 36px 0 40px;
+}
+.hero-image { background: var(--surface-muted); display: flex; align-items: center; justify-content: center; }
+.hero-image img { width: 100%; height: 100%; max-height: 520px; object-fit: contain; display: block; }
+.hero-body { padding: 36px 36px 32px; display: flex; flex-direction: column; justify-content: center; }
+.hero-label {
+  display: inline-block; align-self: flex-start; margin: 0 0 14px;
+  background: var(--accent-soft); color: var(--accent);
+  font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
+  padding: 4px 12px; border-radius: 999px;
+}
+.hero-word { font-size: clamp(30px, 5vw, 42px); margin: 2px 0 14px; line-height: 1.25; }
+.hero-desc { margin: 0; font-size: 15.5px; }
+.card-meta { color: var(--muted); font-size: 13px; margin: 0; letter-spacing: 0.03em; }
+.dot { margin: 0 2px; }
+.controls {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+  margin: 0 0 22px;
+}
+.controls h2 { font-size: 20px; margin: 0 auto 0 0; }
+.search {
+  flex: 1 1 220px; max-width: 360px;
+  padding: 10px 16px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 15px; outline: none;
+}
+.search:focus { border-color: var(--accent); }
+.sort {
+  padding: 10px 14px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 14px; outline: none; cursor: pointer;
+}
+.count { color: var(--muted); font-size: 13px; margin: -8px 0 18px; }
+.grid {
+  display: grid; gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.card-image { background: var(--surface-muted); aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; }
+.card-image img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.card-body { padding: 18px 20px 22px; }
+.card-word { font-size: 22px; margin: 4px 0 8px; line-height: 1.3; }
+.card-desc { margin: 0; font-size: 14.5px; }
+.empty { text-align: center; color: var(--muted); padding: 48px 0; display: none; }
+footer { text-align: center; color: var(--muted); font-size: 13px; padding: 40px 20px 8px; }
+footer a { color: var(--accent); }
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-image img { max-height: 70vw; }
+  .hero-body { padding: 26px 24px 30px; }
+  header { padding-top: 40px; }
+  .grid { grid-template-columns: 1fr; }
+  .search { max-width: none; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Muse変身図鑑</h1>
+  <p class="lead">8時間ごとに完全ランダムなワードで変身するMuseの記録。4:00・12:00・20:00に新しい姿が増えます。</p>
+  <a class="x-link" href="https://x.com/muse_zukan" target="_blank" rel="noopener">@muse_zukan をフォロー</a>
+</header>
+<main class="wrap">
+    <section class="hero" aria-label="最新の姿">
+      <div class="hero-image"><img src="images/4.webp" alt="No.4 砂山"></div>
+      <div class="hero-body">
+        <p class="hero-label">最新の姿</p>
+        <p class="card-meta">No.4<span class="dot">・</span>2026年12月21日 12:00</p>
+        <h2 class="hero-word">砂山</h2>
+        <p class="hero-desc">渦を巻くように盛り上がった砂山そのものが体になっていて、頂上は波のようにくるりと巻き、斜面には風紋のようなうねりが走っている。表面は細かな砂粒と小石でざらざらしていて、裾野にはこぼれた砂と石が広がっている。よく見ると、砂粒のあいだにオーロラの光の粒が混じっていて、稜線や斜面から緑や紫の光がにじみ出ている。</p>
+      </div>
+    </section>
+  <div class="controls">
+    <h2>これまでの姿</h2>
+    <input class="search" id="search" type="search" placeholder="ワード・説明文で検索" aria-label="検索">
+    <select class="sort" id="sort" aria-label="並び替え">
+      <option value="new" selected>新しい順</option>
+      <option value="old">古い順</option>
+    </select>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid">
+      <article class="card" data-entry="4" data-search="砂山 渦を巻くように盛り上がった砂山そのものが体になっていて、頂上は波のようにくるりと巻き、斜面には風紋のようなうねりが走っている。表面は細かな砂粒と小石でざらざらしていて、裾野にはこぼれた砂と石が広がっている。よく見ると、砂粒のあいだにオーロラの光の粒が混じっていて、稜線や斜面から緑や紫の光がにじみ出ている。">
+        <div class="card-image"><img src="images/4.webp" alt="No.4 砂山" loading="lazy"></div>
+        <div class="card-body">
+          <p class="card-meta">No.4<span class="dot">・</span>2026年12月21日 12:00</p>
+          <h3 class="card-word">砂山</h3>
+          <p class="card-desc">渦を巻くように盛り上がった砂山そのものが体になっていて、頂上は波のようにくるりと巻き、斜面には風紋のようなうねりが走っている。表面は細かな砂粒と小石でざらざらしていて、裾野にはこぼれた砂と石が広がっている。よく見ると、砂粒のあいだにオーロラの光の粒が混じっていて、稜線や斜面から緑や紫の光がにじみ出ている。</p>
+        </div>
+      </article>
+      <article class="card" data-entry="3" data-search="オーロラ 緑から紫、ピンクへと移ろう半透明のオーロラのカーテンそのものが体になって、うねる光の布に包まれている。光の粒をよく見るとホチキスの芯でできていて、体の各所から針が飛び出ている。">
+        <div class="card-image"><img src="images/3.webp" alt="No.3 オーロラ" loading="lazy"></div>
+        <div class="card-body">
+          <p class="card-meta">No.3<span class="dot">・</span>2026年12月21日 04:00</p>
+          <h3 class="card-word">オーロラ</h3>
+          <p class="card-desc">緑から紫、ピンクへと移ろう半透明のオーロラのカーテンそのものが体になって、うねる光の布に包まれている。光の粒をよく見るとホチキスの芯でできていて、体の各所から針が飛び出ている。</p>
+        </div>
+      </article>
+      <article class="card" data-entry="2" data-search="ホチキス 上の丸い部分が体になって、下の金属部分と台座までホチキスそのもの。さそりの毒が、針の先に少しだけ残っている。">
+        <div class="card-image"><img src="images/2.webp" alt="No.2 ホチキス" loading="lazy"></div>
+        <div class="card-body">
+          <p class="card-meta">No.2<span class="dot">・</span>2026年12月20日 20:00</p>
+          <h3 class="card-word">ホチキス</h3>
+          <p class="card-desc">上の丸い部分が体になって、下の金属部分と台座までホチキスそのもの。さそりの毒が、針の先に少しだけ残っている。</p>
+        </div>
+      </article>
+      <article class="card" data-entry="1" data-search="さそり 砂色の甲羅と大きなハサミ、ぐっと曲がった尻尾の先には毒針。危なさと可愛さのギャップがすごい姿。">
+        <div class="card-image"><img src="images/1.webp" alt="No.1 さそり" loading="lazy"></div>
+        <div class="card-body">
+          <p class="card-meta">No.1<span class="dot">・</span>2026年12月20日</p>
+          <h3 class="card-word">さそり</h3>
+          <p class="card-desc">砂色の甲羅と大きなハサミ、ぐっと曲がった尻尾の先には毒針。危なさと可愛さのギャップがすごい姿。</p>
+        </div>
+      </article>
+  </div>
+  <p class="empty" id="empty">該当する姿が見つかりませんでした。</p>
+</main>
+<footer>
+  <p>Muse変身図鑑 ― <a href="https://x.com/muse_zukan" target="_blank" rel="noopener">X: @muse_zukan</a></p>
+</footer>
+<script>
+(function () {
+  var grid = document.getElementById('grid');
+  var search = document.getElementById('search');
+  var sort = document.getElementById('sort');
+  var empty = document.getElementById('empty');
+  var count = document.getElementById('count');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+
+  function apply() {
+    var q = search.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function (card) {
+      var hit = !q || card.getAttribute('data-search').indexOf(q) !== -1;
+      card.style.display = hit ? '' : 'none';
+      if (hit) visible++;
+    });
+    var sorted = cards.slice().sort(function (a, b) {
+      var diff = Number(a.getAttribute('data-entry')) - Number(b.getAttribute('data-entry'));
+      return sort.value === 'old' ? diff : -diff;
+    });
+    sorted.forEach(function (card) { grid.appendChild(card); });
+    empty.style.display = visible === 0 ? 'block' : 'none';
+    count.textContent = visible + ' 件の姿';
+  }
+
+  search.addEventListener('input', apply);
+  sort.addEventListener('change', apply);
+  apply();
+})();
+</script>
+</body>
+</html>

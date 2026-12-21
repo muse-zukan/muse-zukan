@@ -53,29 +53,62 @@ def toc_html(entries: list) -> str:
     </nav>"""
 
 
-def card_html(entry: dict) -> str:
+def window_html(entry: dict) -> str:
+    """小窓（一覧グリッドのサムネイル）。クリックで詳細ビューへ。"""
     entry_no = entry.get("entryNo")
     word = entry.get("word", "")
     description = entry.get("description", "")
     image = entry.get("image", "")
     search_text = f"{word} {description}".lower()
-    return f"""      <article class="card" id="no-{esc(entry_no)}" data-entry="{esc(entry_no)}" data-search="{esc(search_text)}">
-        <div class="plate">
-          <span class="plate-no">{esc(no_label(entry))}</span>
-          <span class="plate-tag">標本</span>
-        </div>
-        <figure class="card-figure">
-          <img src="{esc(image)}" alt="{esc(no_label(entry))} {esc(word)}" loading="lazy">
-          <figcaption>図版 {esc(no_label(entry))}「{esc(word)}」</figcaption>
-        </figure>
-        <div class="card-body">
-          <h3 class="card-word">{esc(word)}</h3>
-          <dl class="spec">
-            <div><dt>変身日時</dt><dd>{esc(format_datetime(entry))}</dd></div>
-          </dl>
-          <p class="card-desc">{esc(description)}</p>
-        </div>
-      </article>"""
+    return f"""      <a class="window" href="#no-{esc(entry_no)}" data-entry="{esc(entry_no)}" data-search="{esc(search_text)}" aria-label="{esc(no_label(entry))} {esc(word)} の詳細">
+        <span class="window-figure"><img src="{esc(image)}" alt="{esc(no_label(entry))} {esc(word)}" loading="lazy"></span>
+        <span class="window-meta">
+          <span class="window-no">{esc(no_label(entry))}</span>
+          <span class="window-word">{esc(word)}</span>
+          <span class="window-date">{esc(format_datetime(entry))}</span>
+        </span>
+      </a>"""
+
+
+def detail_html(entry: dict, prev_entry, next_entry) -> str:
+    """詳細ページ風ビュー（ハッシュルーティングで表示）。"""
+    entry_no = entry.get("entryNo")
+    word = entry.get("word", "")
+    description = entry.get("description", "")
+    image = entry.get("image", "")
+
+    def nav_link(target, label):
+        if target is None:
+            return f'<span class="detail-nav-link is-disabled">{label}</span>'
+        return (
+            f'<a class="detail-nav-link" href="#no-{esc(target.get("entryNo"))}">'
+            f'{label}<small>{esc(no_label(target))}「{esc(target.get("word", ""))}」</small></a>'
+        )
+
+    return f"""  <section class="detail" id="detail-{esc(entry_no)}" aria-label="{esc(no_label(entry))} {esc(word)}" hidden>
+    <p class="detail-back"><a href="#list">← 標本一覧へ戻る</a></p>
+    <div class="detail-frame">
+      <div class="plate">
+        <span class="plate-no">{esc(no_label(entry))}</span>
+        <span class="plate-tag">標本</span>
+      </div>
+      <figure class="detail-figure">
+        <img src="{esc(image)}" alt="{esc(no_label(entry))} {esc(word)}">
+        <figcaption>図版 {esc(no_label(entry))}「{esc(word)}」</figcaption>
+      </figure>
+      <div class="detail-body">
+        <h2 class="detail-word">{esc(word)}</h2>
+        <dl class="spec">
+          <div><dt>変身日時</dt><dd>{esc(format_datetime(entry))}</dd></div>
+        </dl>
+        <p class="detail-desc">{esc(description)}</p>
+      </div>
+    </div>
+    <nav class="detail-nav" aria-label="前後の標本">
+      {nav_link(prev_entry, "← 前の標本")}
+      {nav_link(next_entry, "次の標本 →")}
+    </nav>
+  </section>"""
 
 
 def hero_html(entry: dict) -> str:
@@ -97,7 +130,7 @@ def hero_html(entry: dict) -> str:
             <div><dt>変身日時</dt><dd>{esc(format_datetime(entry))}</dd></div>
           </dl>
           <p class="feature-desc">{esc(description)}</p>
-          <a class="feature-link" href="#no-{esc(entry_no)}">標本カードを見る ↓</a>
+          <a class="feature-link" href="#no-{esc(entry_no)}">標本の詳細を見る →</a>
         </div>
       </div>
     </section>"""
@@ -291,35 +324,70 @@ figcaption {
 }
 .count { color: var(--muted); font-size: 13px; margin: 4px 0 20px; letter-spacing: 0.06em; }
 
-/* ---- 標本カード ---- */
-.grid { display: grid; gap: 26px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
-.card {
-  position: relative; scroll-margin-top: 24px;
-  background: var(--surface); border: 1px solid var(--line-strong);
-  outline: 1px solid var(--line); outline-offset: 4px;
+/* ---- 小窓グリッド ---- */
+.grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+.window {
   display: flex; flex-direction: column; overflow: hidden;
-  transition: box-shadow 0.25s ease;
+  background: var(--surface); border: 1px solid var(--line-strong);
+  outline: 1px solid var(--line); outline-offset: 3px;
+  color: var(--ink); text-decoration: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
-.card:target { box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow); }
+.window:hover, .window:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow);
+}
+.window-figure {
+  display: flex; align-items: center; justify-content: center;
+  aspect-ratio: 1 / 1; background: var(--surface-muted);
+  border-bottom: 1px dashed var(--line); padding: 10px;
+}
+.window-figure img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.window-meta { display: flex; flex-direction: column; gap: 1px; padding: 10px 12px 12px; }
+.window-no { font-family: var(--serif); font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: var(--accent); }
+.window-word { font-family: var(--serif); font-size: 18px; font-weight: 700; line-height: 1.35; }
+.window-date { font-size: 11.5px; color: var(--muted); }
+.empty { text-align: center; color: var(--muted); padding: 48px 0; display: none; font-family: var(--serif); }
+
+/* ---- 詳細ビュー ---- */
+.detail { max-width: 760px; margin: 0 auto; padding-top: 36px; }
+.detail-back { margin: 0 0 18px; }
+.detail-back a { color: var(--accent); font-size: 14px; font-weight: 600; text-decoration: none; }
+.detail-back a:hover { text-decoration: underline; }
+.detail-frame {
+  background: var(--surface); border: 1px solid var(--line-strong);
+  outline: 1px solid var(--line); outline-offset: 5px;
+  box-shadow: var(--shadow); overflow: hidden;
+}
 .plate {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 12px 18px 10px; border-bottom: 1px dashed var(--line);
+  padding: 14px 22px 12px; border-bottom: 1px dashed var(--line);
 }
-.plate-no { font-family: var(--serif); font-size: 26px; font-weight: 700; letter-spacing: 0.1em; color: var(--accent); line-height: 1; }
+.plate-no { font-family: var(--serif); font-size: 30px; font-weight: 700; letter-spacing: 0.1em; color: var(--accent); line-height: 1; }
 .plate-tag {
   font-size: 11px; letter-spacing: 0.3em; text-indent: 0.3em; color: var(--muted);
   border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px 3px 13px;
 }
-.card-figure {
-  margin: 0; background: var(--surface-muted); aspect-ratio: 1 / 1;
+.detail-figure {
+  margin: 0; background: var(--surface-muted);
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 16px 16px 10px;
+  padding: 26px 26px 16px; border-bottom: 1px dashed var(--line);
 }
-.card-figure img { width: 100%; flex: 1; min-height: 0; object-fit: contain; display: block; }
-.card-body { padding: 18px 22px 24px; }
-.card-word { font-family: var(--serif); font-size: 26px; margin: 0 0 12px; line-height: 1.3; }
-.card-desc { margin: 0; font-size: 14.5px; }
-.empty { text-align: center; color: var(--muted); padding: 48px 0; display: none; font-family: var(--serif); }
+.detail-figure img { width: 100%; max-height: 560px; object-fit: contain; display: block; }
+.detail-body { padding: 28px 34px 34px; }
+.detail-word { font-family: var(--serif); font-size: clamp(32px, 6vw, 44px); margin: 0 0 16px; line-height: 1.25; }
+.detail-desc { margin: 0; font-size: 16px; }
+.detail-nav { display: flex; justify-content: space-between; gap: 14px; margin-top: 26px; }
+.detail-nav-link {
+  flex: 1; display: flex; flex-direction: column; gap: 2px;
+  padding: 14px 18px; background: var(--surface);
+  border: 1px solid var(--line); color: var(--accent);
+  font-size: 14px; font-weight: 600; text-decoration: none;
+}
+.detail-nav-link:last-child { text-align: right; align-items: flex-end; }
+.detail-nav-link small { color: var(--muted); font-weight: 400; font-family: var(--serif); }
+.detail-nav-link:hover { border-color: var(--accent); }
+.detail-nav-link.is-disabled { color: var(--muted); opacity: 0.45; pointer-events: none; }
 
 /* ---- 奥付 ---- */
 footer { text-align: center; color: var(--muted); font-size: 13px; padding: 56px 20px 8px; }
@@ -339,7 +407,9 @@ footer a { color: var(--accent); }
   .feature-body { padding: 28px 24px 30px; }
   .toc-list { padding: 4px 18px; }
   .toc-date { display: none; }
-  .grid { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .detail-body { padding: 24px 22px 28px; }
+  .detail-figure { padding: 18px 18px 12px; }
   .search { max-width: none; }
 }
 """
@@ -351,7 +421,7 @@ JS = """
   var sort = document.getElementById('sort');
   var empty = document.getElementById('empty');
   var count = document.getElementById('count');
-  var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.window'));
 
   function apply() {
     var q = search.value.trim().toLowerCase();
@@ -373,6 +443,26 @@ JS = """
   search.addEventListener('input', apply);
   sort.addEventListener('change', apply);
   apply();
+
+  // ハッシュルーティング: #no-N で詳細ビュー、それ以外は一覧
+  var listView = document.getElementById('list-view');
+  var cover = document.getElementById('cover');
+  var details = Array.prototype.slice.call(document.querySelectorAll('.detail'));
+  function route() {
+    var m = /^#no-(\\d+)$/.exec(location.hash || '');
+    var target = m ? document.getElementById('detail-' + m[1]) : null;
+    details.forEach(function (d) { d.hidden = d !== target; });
+    listView.hidden = !!target;
+    if (cover) cover.hidden = !!target;
+    if (target) {
+      window.scrollTo(0, 0);
+      document.title = target.getAttribute('aria-label') + ' | Muse変身図鑑';
+    } else {
+      document.title = 'Muse変身図鑑';
+    }
+  }
+  window.addEventListener('hashchange', route);
+  route();
 
   // 次の変身時刻（日本時間 4:00 / 12:00 / 20:00）
   var nextEl = document.getElementById('next-transform');
@@ -400,7 +490,15 @@ def main() -> None:
 
     hero = hero_html(latest) if latest else ""
     toc = toc_html(entries)
-    cards = "\n".join(card_html(e) for e in newest_first)
+    windows = "\n".join(window_html(e) for e in newest_first)
+    details = "\n".join(
+        detail_html(
+            e,
+            entries[i - 1] if i > 0 else None,
+            entries[i + 1] if i + 1 < len(entries) else None,
+        )
+        for i, e in enumerate(entries)
+    )
     period = (
         f"{format_date(first)}<small> より収録</small>" if first else "―"
     )
@@ -418,7 +516,7 @@ def main() -> None:
 <style>{CSS}</style>
 </head>
 <body>
-<header class="cover">
+<header class="cover" id="cover">
   <div class="cover-frame">
     <p class="cover-eyebrow">変身標本目録</p>
     <h1>{esc(TITLE)}</h1>
@@ -435,6 +533,7 @@ def main() -> None:
   </div>
 </header>
 <main class="wrap">
+<div id="list-view">
 {hero}
 {toc}
   <h2 class="section-title"><span>標本</span></h2>
@@ -447,9 +546,11 @@ def main() -> None:
   </div>
   <p class="count" id="count"></p>
   <div class="grid" id="grid">
-{cards}
+{windows}
   </div>
   <p class="empty" id="empty">該当する標本が見つかりませんでした。</p>
+</div>
+{details}
 </main>
 <footer>
   <div class="colophon-rule" aria-hidden="true"></div>

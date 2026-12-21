@@ -142,6 +142,17 @@ h1 {
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
 }
 .x-link:hover { opacity: 0.88; }
+.sns-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.sns-link {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 1px;
+  padding: 8px 24px 9px; border-radius: 999px;
+  background: var(--cover-ink); color: var(--desk-deep); text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4); line-height: 1.35;
+}
+.sns-link:hover { opacity: 0.88; }
+.sns-link .sns-name { font-size: 14px; font-weight: 700; letter-spacing: 0.04em; }
+.sns-link .sns-handle { font-size: 11.5px; opacity: 0.75; }
+footer .sns-footer a { margin: 0 8px; white-space: nowrap; }
 .seal {
   position: absolute; right: 30px; bottom: 26px;
   width: 52px; height: 52px; border: 2px solid var(--seal); border-radius: 8px;
@@ -401,7 +412,10 @@ footer a { color: var(--gold); }
       <div class="stat"><dt>収録開始</dt><dd>2026年12月20日<small> より収録</small></dd></div>
       <div class="stat"><dt>次の変身</dt><dd id="next-transform">4:00・12:00・20:00</dd></div>
     </dl>
-    <a class="x-link" href="https://x.com/muse_zukan" target="_blank" rel="noopener">@muse_zukan をフォロー</a>
+    <nav class="sns-links" aria-label="SNSアカウント">
+      <a class="sns-link" href="https://x.com/muse_zukan" target="_blank" rel="noopener"><span class="sns-name">X でフォロー</span><span class="sns-handle">@muse_zukan</span></a>
+      <a class="sns-link" href="https://bsky.app/profile/muse-zukan.bsky.social" target="_blank" rel="noopener"><span class="sns-name">Bluesky でフォロー</span><span class="sns-handle">@muse-zukan.bsky.social</span></a>
+    </nav>
     <div class="seal" aria-hidden="true">変身<br>図鑑</div>
   </div>
 </header>
@@ -597,7 +611,8 @@ footer a { color: var(--gold); }
 <footer>
   <div class="colophon-rule" aria-hidden="true"></div>
   <p class="colophon-title">Muse変身図鑑</p>
-  <p>8時間ごとに新しい標本が加わります ― <a href="https://x.com/muse_zukan" target="_blank" rel="noopener">X: @muse_zukan</a></p>
+  <p>8時間ごとに新しい標本が加わります</p>
+  <p class="sns-footer"><a href="https://x.com/muse_zukan" target="_blank" rel="noopener">X: @muse_zukan</a> <a href="https://bsky.app/profile/muse-zukan.bsky.social" target="_blank" rel="noopener">Bluesky: @muse-zukan.bsky.social</a></p>
 </footer>
 <script>
 (function () {

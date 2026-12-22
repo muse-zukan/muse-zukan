@@ -245,9 +245,9 @@ figcaption { margin-top: 14px; text-align: center; }
   font-size: 14.5px; letter-spacing: 0.08em; line-height: 1.5;
   padding: 3px 14px 4px; border-radius: 3px;
   box-shadow: 0 3px 8px rgba(50, 32, 14, 0.45), inset 0 1px 0 rgba(255, 240, 210, 0.18);
-  white-space: nowrap;
+  max-width: 100%; overflow-wrap: anywhere; text-align: center;
 }
-.nameplate-no { color: var(--plate-no); margin-right: 0.55em; font-size: 12.5px; letter-spacing: 0.1em; }
+.nameplate-no { color: var(--plate-no); margin-right: 0.55em; font-size: 12.5px; letter-spacing: 0.1em; white-space: nowrap; }
 
 /* ---- 標本情報 ---- */
 .spec { margin: 0 0 14px; }
@@ -295,20 +295,23 @@ figcaption { margin-top: 14px; text-align: center; }
 /* ---- 小窓グリッド（罫線の上に立つ標本） ---- */
 .grid {
   display: grid; gap: 30px 26px;
-  grid-template-columns: repeat(4, 1fr);
+  /* minmax(0,…) で長い名前プレートが列幅を押し広げないようにする */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
 }
 .window {
   display: flex; flex-direction: column; align-items: center;
   color: var(--ink); text-decoration: none; text-align: center;
+  min-width: 0; height: 100%;
 }
 .window-figure {
   display: flex; align-items: flex-end; justify-content: center;
-  width: 100%; aspect-ratio: 1 / 1;
+  width: 100%; aspect-ratio: 1 / 1; flex: 0 0 auto;
   padding: 8px 8px 0;
   border-bottom: 1.5px solid var(--ground);
 }
 .window-figure img {
-  width: 100%; height: 100%; object-fit: contain; display: block;
+  width: 100%; height: 100%; max-width: 100%; object-fit: contain; display: block;
   border-radius: 5px;
   box-shadow: 0 10px 20px rgba(70, 45, 18, 0.28);
   transition: transform 0.18s ease, box-shadow 0.18s ease;
@@ -320,8 +323,17 @@ figcaption { margin-top: 14px; text-align: center; }
 .window:hover .nameplate, .window:focus-visible .nameplate {
   background: linear-gradient(180deg, #4a2c1c, #2e1c12);
 }
-.window-meta { display: flex; flex-direction: column; align-items: center; gap: 5px; padding-top: 10px; }
-.window-date { font-size: 11.5px; color: var(--muted); letter-spacing: 0.04em; }
+.window-meta {
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  padding-top: 10px; width: 100%; min-width: 0; flex: 1;
+}
+.window .nameplate {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline;
+}
+.window-date {
+  font-size: 11.5px; color: var(--muted); letter-spacing: 0.04em;
+  margin-top: auto; overflow-wrap: anywhere;
+}
 .empty { text-align: center; color: var(--muted); padding: 48px 0; display: none; font-family: var(--serif); }
 
 /* ---- 詳細ビュー（本のページ） ---- */
@@ -371,7 +383,7 @@ footer .colophon-title { font-family: var(--serif); font-size: 16px; letter-spac
 footer a { color: var(--gold); }
 
 @media (max-width: 920px) {
-  .grid { grid-template-columns: repeat(3, 1fr); }
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .feature-inner { column-gap: 44px; }
   .toc-list { column-gap: 52px; }
 }
@@ -391,8 +403,11 @@ footer a { color: var(--gold); }
   .feature-figure img { max-height: 72vw; }
   .toc-list { column-count: 1; padding: 0; }
   .toc-date { display: none; }
-  .grid { grid-template-columns: repeat(2, 1fr); gap: 24px 16px; }
-  .nameplate { font-size: 13.5px; padding: 3px 10px 4px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+  .window-figure { padding: 4px 4px 0; }
+  .nameplate { font-size: 12.5px; letter-spacing: 0.03em; padding: 3px 8px 4px; }
+  .nameplate-no { font-size: 11px; margin-right: 0.4em; }
+  .window-date { font-size: 11px; }
   .detail-body { padding: 22px 2px 6px; }
   .search { max-width: none; }
 }

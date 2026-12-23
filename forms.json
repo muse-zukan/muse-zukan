@@ -79,5 +79,14 @@
     "transformedDate": "2026-12-23",
     "transformedTime": "04:00",
     "image": "images/9.webp"
+  },
+  {
+    "entryNo": 10,
+    "word": "練り羊羹",
+    "meaning": "小豆を練って固めた、ずっしりした和菓子",
+    "description": "濃い小豆色でつやつやしていて、端を切り分けると断面は驚くほど滑らか。水羊羹よりずっしり重く、一切れで満足する甘さ。",
+    "transformedDate": "2026-12-23",
+    "transformedTime": "12:00",
+    "image": "images/10.webp"
   }
 ]

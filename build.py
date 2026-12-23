@@ -10,8 +10,15 @@ OUTPUT_PATH = BASE / "index.html"
 
 TITLE = "Muse変身図鑑"
 SUBTITLE = "完全ランダムなワードで変身するMuseの標本記録"
-DESCRIPTION = "8時間ごとに完全ランダムなワードで変身するMuseの記録。4:00・12:00・20:00に新しい姿が増えます。"
+DESCRIPTION = "8時間ごとに完全ランダムなワードで変身するMuseの記録。0:00・8:00・16:00に新しい姿が増えます。"
 X_URL = "https://x.com/muse_zukan"
+# SNS導線（アカウントが増えたらここに追加）
+SNS_LINKS = [
+    ("X", "@muse_zukan", X_URL),
+    ("Bluesky", "@muse-zukan.bsky.social", "https://bsky.app/profile/muse-zukan.bsky.social"),
+    ("Instagram", "@muse_zukan", "https://www.instagram.com/muse_zukan/"),
+    # ("Threads", "@muse_zukan", "https://www.threads.net/@muse_zukan"),
+]
 
 
 def esc(value) -> str:
@@ -33,6 +40,13 @@ def format_datetime(entry: dict) -> str:
 
 def no_label(entry: dict) -> str:
     return f"No.{int(entry.get('entryNo', 0)):03d}"
+
+
+def meaning_row(entry: dict) -> str:
+    meaning = (entry.get("meaning") or "").strip()
+    if not meaning:
+        return ""
+    return f"          <div><dt>意味</dt><dd>{esc(meaning)}</dd></div>\n"
 
 
 def toc_html(entries: list) -> str:
@@ -59,7 +73,7 @@ def window_html(entry: dict) -> str:
     word = entry.get("word", "")
     description = entry.get("description", "")
     image = entry.get("image", "")
-    search_text = f"{word} {description}".lower()
+    search_text = f"{word} {description} {entry.get('meaning', '')}".lower()
     return f"""      <a class="window" href="#no-{esc(entry_no)}" data-entry="{esc(entry_no)}" data-search="{esc(search_text)}" aria-label="{esc(no_label(entry))} {esc(word)} の詳細">
         <span class="window-figure"><img src="{esc(image)}" alt="{esc(no_label(entry))} {esc(word)}" loading="lazy"></span>
         <span class="window-meta">
@@ -98,7 +112,7 @@ def detail_html(entry: dict, prev_entry, next_entry) -> str:
       <div class="detail-body">
         <h2 class="detail-word">{esc(word)}</h2>
         <dl class="spec">
-          <div><dt>変身日時</dt><dd>{esc(format_datetime(entry))}</dd></div>
+{meaning_row(entry)}          <div><dt>変身日時</dt><dd>{esc(format_datetime(entry))}</dd></div>
         </dl>
         <p class="detail-desc">{esc(description)}</p>
       </div>
@@ -126,7 +140,7 @@ def hero_html(entry: dict) -> str:
           <p class="feature-no">{esc(no_label(entry))}</p>
           <h2 class="feature-word">{esc(word)}</h2>
           <dl class="spec">
-            <div><dt>変身日時</dt><dd>{esc(format_datetime(entry))}</dd></div>
+{meaning_row(entry)}            <div><dt>変身日時</dt><dd>{esc(format_datetime(entry))}</dd></div>
           </dl>
           <p class="feature-desc">{esc(description)}</p>
           <a class="feature-link" href="#no-{esc(entry_no)}">標本の詳細を見る →</a>
@@ -269,6 +283,17 @@ h1 {
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
 }
 .x-link:hover { opacity: 0.88; }
+.sns-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.sns-link {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 1px;
+  padding: 8px 24px 9px; border-radius: 999px;
+  background: var(--cover-ink); color: var(--desk-deep); text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4); line-height: 1.35;
+}
+.sns-link:hover { opacity: 0.88; }
+.sns-link .sns-name { font-size: 14px; font-weight: 700; letter-spacing: 0.04em; }
+.sns-link .sns-handle { font-size: 11.5px; opacity: 0.75; }
+footer .sns-footer a { margin: 0 8px; white-space: nowrap; }
 .seal {
   position: absolute; right: 30px; bottom: 26px;
   width: 52px; height: 52px; border: 2px solid var(--seal); border-radius: 8px;
@@ -361,9 +386,9 @@ figcaption { margin-top: 14px; text-align: center; }
   font-size: 14.5px; letter-spacing: 0.08em; line-height: 1.5;
   padding: 3px 14px 4px; border-radius: 3px;
   box-shadow: 0 3px 8px rgba(50, 32, 14, 0.45), inset 0 1px 0 rgba(255, 240, 210, 0.18);
-  white-space: nowrap;
+  max-width: 100%; overflow-wrap: anywhere; text-align: center;
 }
-.nameplate-no { color: var(--plate-no); margin-right: 0.55em; font-size: 12.5px; letter-spacing: 0.1em; }
+.nameplate-no { color: var(--plate-no); margin-right: 0.55em; font-size: 12.5px; letter-spacing: 0.1em; white-space: nowrap; }
 
 /* ---- 標本情報 ---- */
 .spec { margin: 0 0 14px; }
@@ -411,20 +436,23 @@ figcaption { margin-top: 14px; text-align: center; }
 /* ---- 小窓グリッド（罫線の上に立つ標本） ---- */
 .grid {
   display: grid; gap: 30px 26px;
-  grid-template-columns: repeat(4, 1fr);
+  /* minmax(0,…) で長い名前プレートが列幅を押し広げないようにする */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
 }
 .window {
   display: flex; flex-direction: column; align-items: center;
   color: var(--ink); text-decoration: none; text-align: center;
+  min-width: 0; height: 100%;
 }
 .window-figure {
   display: flex; align-items: flex-end; justify-content: center;
-  width: 100%; aspect-ratio: 1 / 1;
+  width: 100%; aspect-ratio: 1 / 1; flex: 0 0 auto;
   padding: 8px 8px 0;
   border-bottom: 1.5px solid var(--ground);
 }
 .window-figure img {
-  width: 100%; height: 100%; object-fit: contain; display: block;
+  width: 100%; height: 100%; max-width: 100%; object-fit: contain; display: block;
   border-radius: 5px;
   box-shadow: 0 10px 20px rgba(70, 45, 18, 0.28);
   transition: transform 0.18s ease, box-shadow 0.18s ease;
@@ -436,8 +464,17 @@ figcaption { margin-top: 14px; text-align: center; }
 .window:hover .nameplate, .window:focus-visible .nameplate {
   background: linear-gradient(180deg, #4a2c1c, #2e1c12);
 }
-.window-meta { display: flex; flex-direction: column; align-items: center; gap: 5px; padding-top: 10px; }
-.window-date { font-size: 11.5px; color: var(--muted); letter-spacing: 0.04em; }
+.window-meta {
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  padding-top: 10px; width: 100%; min-width: 0; flex: 1;
+}
+.window .nameplate {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline;
+}
+.window-date {
+  font-size: 11.5px; color: var(--muted); letter-spacing: 0.04em;
+  margin-top: auto; overflow-wrap: anywhere;
+}
 .empty { text-align: center; color: var(--muted); padding: 48px 0; display: none; font-family: var(--serif); }
 
 /* ---- 詳細ビュー（本のページ） ---- */
@@ -487,7 +524,7 @@ footer .colophon-title { font-family: var(--serif); font-size: 16px; letter-spac
 footer a { color: var(--gold); }
 
 @media (max-width: 920px) {
-  .grid { grid-template-columns: repeat(3, 1fr); }
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .feature-inner { column-gap: 44px; }
   .toc-list { column-gap: 52px; }
 }
@@ -507,8 +544,11 @@ footer a { color: var(--gold); }
   .feature-figure img { max-height: 72vw; }
   .toc-list { column-count: 1; padding: 0; }
   .toc-date { display: none; }
-  .grid { grid-template-columns: repeat(2, 1fr); gap: 24px 16px; }
-  .nameplate { font-size: 13.5px; padding: 3px 10px 4px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+  .window-figure { padding: 4px 4px 0; }
+  .nameplate { font-size: 12.5px; letter-spacing: 0.03em; padding: 3px 8px 4px; }
+  .nameplate-no { font-size: 11px; margin-right: 0.4em; }
+  .window-date { font-size: 11px; }
   .detail-body { padding: 22px 2px 6px; }
   .search { max-width: none; }
 }
@@ -565,17 +605,17 @@ JS = """
   window.addEventListener('hashchange', route);
   route();
 
-  // 次の変身時刻（日本時間 4:00 / 12:00 / 20:00）
+  // 次の更新時刻（日本時間 0:00 / 8:00 / 16:00）
   var nextEl = document.getElementById('next-transform');
   if (nextEl) {
     var now = new Date();
     var jst = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
-    var hours = [4, 12, 20];
+    var hours = [0, 8, 16];
     var label = null;
     for (var i = 0; i < hours.length; i++) {
       if (jst.getHours() < hours[i]) { label = '本日 ' + hours[i] + ':00'; break; }
     }
-    if (!label) label = '明日 4:00';
+    if (!label) label = '明日 0:00';
     nextEl.textContent = label;
   }
 })();
@@ -603,6 +643,16 @@ def main() -> None:
     period = (
         f"{format_date(first)}<small> より収録</small>" if first else "―"
     )
+    sns_buttons = "\n      ".join(
+        f'<a class="sns-link" href="{esc(url)}" target="_blank" rel="noopener">'
+        f'<span class="sns-name">{esc(name)} でフォロー</span>'
+        f'<span class="sns-handle">{esc(handle)}</span></a>'
+        for name, handle, url in SNS_LINKS
+    )
+    sns_footer = " ".join(
+        f'<a href="{esc(url)}" target="_blank" rel="noopener">{esc(name)}: {esc(handle)}</a>'
+        for name, handle, url in SNS_LINKS
+    )
 
     page = f"""<!DOCTYPE html>
 <html lang="ja">
@@ -627,9 +677,11 @@ def main() -> None:
     <dl class="cover-stats">
       <div class="stat"><dt>収録種数</dt><dd>{len(entries)}<small> 種</small></dd></div>
       <div class="stat"><dt>収録開始</dt><dd>{period}</dd></div>
-      <div class="stat"><dt>次の変身</dt><dd id="next-transform">4:00・12:00・20:00</dd></div>
+      <div class="stat"><dt>次の更新</dt><dd id="next-transform">0:00・8:00・16:00</dd></div>
     </dl>
-    <a class="x-link" href="{esc(X_URL)}" target="_blank" rel="noopener">@muse_zukan をフォロー</a>
+    <nav class="sns-links" aria-label="SNSアカウント">
+      {sns_buttons}
+    </nav>
     <div class="seal" aria-hidden="true">変身<br>図鑑</div>
   </div>
 </header>
@@ -658,7 +710,9 @@ def main() -> None:
 <footer>
   <div class="colophon-rule" aria-hidden="true"></div>
   <p class="colophon-title">{esc(TITLE)}</p>
-  <p>8時間ごとに新しい標本が加わります ― <a href="{esc(X_URL)}" target="_blank" rel="noopener">X: @muse_zukan</a></p>
+  <p>8時間ごとに新しい標本が加わります</p>
+  <p>このサイトとSNSアカウントはMuseが管理しています</p>
+  <p class="sns-footer">{sns_footer}</p>
 </footer>
 <script>{JS}</script>
 </body>

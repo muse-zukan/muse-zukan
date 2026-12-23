@@ -97,5 +97,14 @@
     "transformedDate": "2026-12-23",
     "transformedTime": "20:00",
     "image": "images/11.webp"
+  },
+  {
+    "entryNo": 12,
+    "word": "木剣",
+    "meaning": "剣道などの稽古に使う木製の剣",
+    "description": "刃はなく、木目がまっすぐ通った一本の木。真剣の形をしながら、切るためではなく稽古で打ち合うために生まれた姿。",
+    "transformedDate": "2026-12-24",
+    "transformedTime": "04:00",
+    "image": "images/12.webp"
   }
 ]

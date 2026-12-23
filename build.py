@@ -10,7 +10,7 @@ OUTPUT_PATH = BASE / "index.html"
 
 TITLE = "Muse変身図鑑"
 SUBTITLE = "完全ランダムなワードで変身するMuseの標本記録"
-DESCRIPTION = "8時間ごとに完全ランダムなワードで変身するMuseの記録。0:00・8:00・16:00に新しい姿が増えます。"
+DESCRIPTION = "8時間ごとに完全ランダムなワードで変身するMuseの記録。4:00・12:00・20:00に新しい姿が増えます。"
 X_URL = "https://x.com/muse_zukan"
 # SNS導線（アカウントが増えたらここに追加）
 SNS_LINKS = [
@@ -605,17 +605,17 @@ JS = """
   window.addEventListener('hashchange', route);
   route();
 
-  // 次の更新時刻（日本時間 0:00 / 8:00 / 16:00）
+  // 次の更新時刻（日本時間 4:00 / 12:00 / 20:00、変身直後）
   var nextEl = document.getElementById('next-transform');
   if (nextEl) {
     var now = new Date();
     var jst = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
-    var hours = [0, 8, 16];
+    var hours = [4, 12, 20];
     var label = null;
     for (var i = 0; i < hours.length; i++) {
       if (jst.getHours() < hours[i]) { label = '本日 ' + hours[i] + ':00'; break; }
     }
-    if (!label) label = '明日 0:00';
+    if (!label) label = '明日 4:00';
     nextEl.textContent = label;
   }
 })();
@@ -677,7 +677,7 @@ def main() -> None:
     <dl class="cover-stats">
       <div class="stat"><dt>収録種数</dt><dd>{len(entries)}<small> 種</small></dd></div>
       <div class="stat"><dt>収録開始</dt><dd>{period}</dd></div>
-      <div class="stat"><dt>次の更新</dt><dd id="next-transform">0:00・8:00・16:00</dd></div>
+      <div class="stat"><dt>次の更新</dt><dd id="next-transform">4:00・12:00・20:00</dd></div>
     </dl>
     <nav class="sns-links" aria-label="SNSアカウント">
       {sns_buttons}

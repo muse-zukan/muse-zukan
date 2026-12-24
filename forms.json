@@ -124,5 +124,14 @@
     "transformedDate": "2026-12-24",
     "transformedTime": "20:00",
     "image": "images/14.webp"
+  },
+  {
+    "entryNo": 15,
+    "word": "葱油餅",
+    "meaning": "葱油餅（ツォンヨウピン）：青葱と油を層にして焼いた中国の餅",
+    "description": "葱油餅（ツォンヨウピン）は、層が渦を巻いて重なり、表面は油でつやつや、ところどころ香ばしく焦げている。刻んだ青葱が層の間から顔を出して、噛むたびパリッと音がしそう。",
+    "transformedDate": "2026-12-25",
+    "transformedTime": "04:00",
+    "image": "images/15.webp"
   }
 ]

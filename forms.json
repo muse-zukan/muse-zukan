@@ -115,5 +115,14 @@
     "transformedDate": "2026-12-24",
     "transformedTime": "12:00",
     "image": "images/13.webp"
+  },
+  {
+    "entryNo": 14,
+    "word": "キャンプ村",
+    "meaning": "テントを張って泊まれるキャンプ場",
+    "description": "芝生の区画にテントが三張り、真ん中ではたき火がパチパチ燃えている。三角旗が風に揺れて、丸太ベンチは誰かが座るのを待っている。",
+    "transformedDate": "2026-12-24",
+    "transformedTime": "20:00",
+    "image": "images/14.webp"
   }
 ]

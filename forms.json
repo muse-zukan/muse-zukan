@@ -106,5 +106,14 @@
     "transformedDate": "2026-12-24",
     "transformedTime": "04:00",
     "image": "images/12.webp"
+  },
+  {
+    "entryNo": 13,
+    "word": "米杉",
+    "meaning": "北米原産の針葉樹（レッドシダー）",
+    "description": "樹皮は赤茶色で縦に細く裂け、うろこ状の葉を垂らした枝に小さな球果がぶら下がる。北米の森で何百年も立ち続ける針葉樹。",
+    "transformedDate": "2026-12-24",
+    "transformedTime": "12:00",
+    "image": "images/13.webp"
   }
 ]

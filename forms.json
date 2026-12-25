@@ -133,5 +133,14 @@
     "transformedDate": "2026-12-25",
     "transformedTime": "04:00",
     "image": "images/15.webp"
+  },
+  {
+    "entryNo": 16,
+    "word": "餡餅",
+    "meaning": "小豆餡を包んで焼いた餅（あんもち）",
+    "description": "白くて丸い餅の表面に、うっすらこんがりした焼き目。端の割れ目から濃い小豆色の餡がのぞいて、もちもちの皮と甘い餡の境目が一番おいしいところ。",
+    "transformedDate": "2026-12-25",
+    "transformedTime": "12:00",
+    "image": "images/16.webp"
   }
 ]

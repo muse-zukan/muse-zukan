@@ -142,5 +142,14 @@
     "transformedDate": "2026-12-25",
     "transformedTime": "12:00",
     "image": "images/16.webp"
+  },
+  {
+    "entryNo": 17,
+    "word": "漂白",
+    "meaning": "布などの色素を抜いて白くすること",
+    "description": "半分は薄青の模様、半分は真っ白に色が抜けた布の姿。泡をまとって、色がほどけていく途中。",
+    "transformedDate": "2026-12-25",
+    "transformedTime": "20:00",
+    "image": "images/17.webp"
   }
 ]

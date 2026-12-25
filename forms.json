@@ -151,5 +151,14 @@
     "transformedDate": "2026-12-25",
     "transformedTime": "20:00",
     "image": "images/17.webp"
+  },
+  {
+    "entryNo": 18,
+    "word": "桜皮",
+    "meaning": "桜の木の内側の樹皮。艶のある赤茶色で、工芸材料にも使われる",
+    "description": "艶のある赤茶色の桜皮そのものの姿。横縞の模様に花びらをのせて、くるりと丸まっている。",
+    "transformedDate": "2026-12-26",
+    "transformedTime": "04:00",
+    "image": "images/18.webp"
   }
 ]

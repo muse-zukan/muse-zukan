@@ -178,5 +178,14 @@
     "transformedDate": "2026-12-26",
     "transformedTime": "20:00",
     "image": "images/20.webp"
+  },
+  {
+    "entryNo": 21,
+    "word": "下気道",
+    "meaning": "気管から気管支、肺へと続く、空気の通り道の下部",
+    "description": "ひだのある気管が二つに分かれ、枝分かれしながら両側の肺へ広がっていく姿。息の通り道がそのまま体になっている。",
+    "transformedDate": "2026-12-27",
+    "transformedTime": "04:00",
+    "image": "images/21.webp"
   }
 ]

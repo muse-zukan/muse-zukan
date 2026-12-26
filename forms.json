@@ -160,5 +160,14 @@
     "transformedDate": "2026-12-26",
     "transformedTime": "04:00",
     "image": "images/18.webp"
+  },
+  {
+    "entryNo": 19,
+    "word": "汽水域",
+    "meaning": "河口などで、川の淡水と海水が混ざり合う水域",
+    "description": "淡水と海水が渦巻いて混ざり合う水の塊の姿。境目がゆらゆらと揺れている。",
+    "transformedDate": "2026-12-26",
+    "transformedTime": "12:00",
+    "image": "images/19.webp"
   }
 ]

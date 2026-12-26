@@ -169,5 +169,14 @@
     "transformedDate": "2026-12-26",
     "transformedTime": "12:00",
     "image": "images/19.webp"
+  },
+  {
+    "entryNo": 20,
+    "word": "クイーンズランド",
+    "meaning": "オーストラリア北東部の州。グレートバリアリーフや熱帯雨林で知られる",
+    "description": "州の形そのままの大地の姿。東海岸は緑の森と珊瑚礁の海、西へ行くほど赤い大地が広がっている。",
+    "transformedDate": "2026-12-26",
+    "transformedTime": "20:00",
+    "image": "images/20.webp"
   }
 ]

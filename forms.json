@@ -205,5 +205,14 @@
     "transformedDate": "2026-12-27",
     "transformedTime": "20:00",
     "image": "images/23.webp"
+  },
+  {
+    "entryNo": 24,
+    "word": "ハイドロキノン",
+    "meaning": "ベンゼン環の向かい合う位置に水酸基を持つ有機化合物。写真の現像や化粧品などに使われる",
+    "description": "六角形の環をなす炭素も、両端の赤い酸素も、小さな水素も、みんな同じ顔で微笑む分子模型の姿。原子の数だけ笑顔が並んでいる。",
+    "transformedDate": "2026-12-28",
+    "transformedTime": "04:00",
+    "image": "images/24.webp"
   }
 ]

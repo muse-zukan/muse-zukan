@@ -187,5 +187,14 @@
     "transformedDate": "2026-12-27",
     "transformedTime": "04:00",
     "image": "images/21.webp"
+  },
+  {
+    "entryNo": 22,
+    "word": "キューボール",
+    "meaning": "ビリヤードでキューで突く白い手球",
+    "description": "つるりと光る真っ白な球の姿。頭にはキューの先が触れた青いチョークの跡が残っている。",
+    "transformedDate": "2026-12-27",
+    "transformedTime": "12:00",
+    "image": "images/22.webp"
   }
 ]

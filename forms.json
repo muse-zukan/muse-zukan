@@ -196,5 +196,14 @@
     "transformedDate": "2026-12-27",
     "transformedTime": "12:00",
     "image": "images/22.webp"
+  },
+  {
+    "entryNo": 23,
+    "word": "科学館",
+    "meaning": "科学の展示や実験、プラネタリウムなどを楽しめる施設",
+    "description": "銀色のプラネタリウムドームをのせた建物の姿。入口の上では金の原子模型が回り、屋上には望遠鏡が空を向いている。",
+    "transformedDate": "2026-12-27",
+    "transformedTime": "20:00",
+    "image": "images/23.webp"
   }
 ]

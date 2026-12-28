@@ -232,5 +232,14 @@
     "transformedDate": "2026-12-28",
     "transformedTime": "20:00",
     "image": "images/26.webp"
+  },
+  {
+    "entryNo": 27,
+    "word": "香札",
+    "meaning": "聞香（もんこう）で香りの組み合わせを答えるのに使う、源氏香の図を描いた木の札",
+    "description": "源氏香の図を描いた木の札を扇のように広げた姿。背後からお香の煙が細く立ちのぼっている。",
+    "transformedDate": "2026-12-29",
+    "transformedTime": "04:00",
+    "image": "images/27.webp"
   }
 ]

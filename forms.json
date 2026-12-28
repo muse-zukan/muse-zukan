@@ -223,5 +223,14 @@
     "transformedDate": "2026-12-28",
     "transformedTime": "12:00",
     "image": "images/25.webp"
+  },
+  {
+    "entryNo": 26,
+    "word": "ページ読取り装置",
+    "meaning": "本や書類のページを光で読み取って、文字や画像をデータに変える装置",
+    "description": "蓋を開けて、開いた本をガラスの上にのせた姿。青く光る読み取りの線がページをなぞり、片手でページの端を押さえている。",
+    "transformedDate": "2026-12-28",
+    "transformedTime": "20:00",
+    "image": "images/26.webp"
   }
 ]

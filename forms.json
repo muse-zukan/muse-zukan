@@ -250,5 +250,14 @@
     "transformedDate": "2026-12-29",
     "transformedTime": "12:00",
     "image": "images/28.webp"
+  },
+  {
+    "entryNo": 29,
+    "word": "焼亡",
+    "meaning": "焼けてなくなること。建物などが火災で焼け落ちること",
+    "description": "真っ黒に焼け崩れた木材が積み重なり、灰の中で小さな火種が光る姿。細い煙が一筋立ちのぼっている。",
+    "transformedDate": "2026-12-29",
+    "transformedTime": "20:00",
+    "image": "images/29.webp"
   }
 ]

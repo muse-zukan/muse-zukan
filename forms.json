@@ -241,5 +241,14 @@
     "transformedDate": "2026-12-29",
     "transformedTime": "04:00",
     "image": "images/27.webp"
+  },
+  {
+    "entryNo": 28,
+    "word": "α粒子",
+    "meaning": "陽子2個と中性子2個からなるヘリウム原子核。放射性崩壊などで放出される粒子",
+    "description": "赤い陽子二つと灰色の中性子二つがぎゅっと集まった姿。みんな同じ顔で微笑みながら、速く飛んでいく。",
+    "transformedDate": "2026-12-29",
+    "transformedTime": "12:00",
+    "image": "images/28.webp"
   }
 ]

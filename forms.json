@@ -259,5 +259,14 @@
     "transformedDate": "2026-12-29",
     "transformedTime": "20:00",
     "image": "images/29.webp"
+  },
+  {
+    "entryNo": 30,
+    "word": "裸地",
+    "meaning": "植物が生えておらず、土がむき出しになっている土地",
+    "description": "ひび割れた乾いた土がそのまま体になった姿。草も木もなく、小石だけが転がっている。",
+    "transformedDate": "2026-12-30",
+    "transformedTime": "04:00",
+    "image": "images/30.webp"
   }
 ]

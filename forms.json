@@ -268,5 +268,14 @@
     "transformedDate": "2026-12-30",
     "transformedTime": "04:00",
     "image": "images/30.webp"
+  },
+  {
+    "entryNo": 31,
+    "word": "チルー",
+    "meaning": "チベット高原に住むウシ科の動物。雄は長くまっすぐな角を持ち、白っぽい顔と茶色い体が特徴",
+    "description": "白っぽい顔から長くまっすぐな角を二本伸ばした姿。茶色い毛並みに白いお腹で、高原を跳ねるように立っている。",
+    "transformedDate": "2026-12-30",
+    "transformedTime": "12:00",
+    "image": "images/31.webp"
   }
 ]

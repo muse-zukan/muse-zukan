@@ -277,5 +277,14 @@
     "transformedDate": "2026-12-30",
     "transformedTime": "12:00",
     "image": "images/31.webp"
+  },
+  {
+    "entryNo": 32,
+    "word": "飛び火",
+    "meaning": "火の粉や炎が風に運ばれて離れた場所へ移り、燃え広がること",
+    "description": "橙と赤の炎がうねりながら跳ね上がる姿。火の粉を横へ飛ばして、次に燃え移る先を探している。",
+    "transformedDate": "2026-12-30",
+    "transformedTime": "20:00",
+    "image": "images/32.webp"
   }
 ]

@@ -286,5 +286,14 @@
     "transformedDate": "2026-12-30",
     "transformedTime": "20:00",
     "image": "images/32.webp"
+  },
+  {
+    "entryNo": 33,
+    "word": "洗髪剤",
+    "meaning": "髪を洗うための洗剤。シャンプー",
+    "description": "淡い青の液体を満たしたポンプ式ボトルの姿。頭からは白い泡があふれて、肩のあたりまで盛り上がっている。",
+    "transformedDate": "2026-12-31",
+    "transformedTime": "04:00",
+    "image": "images/33.webp"
   }
 ]

@@ -313,5 +313,14 @@
     "transformedDate": "2026-12-31",
     "transformedTime": "20:00",
     "image": "images/35.webp"
+  },
+  {
+    "entryNo": 36,
+    "word": "ショルダー",
+    "meaning": "肩。腕の付け根から首の横にかけての部分",
+    "description": "首のない胴の上部だけを切り取った姿。左右の肩がなだらかに落ちて両腕が垂れ、鎖骨のラインが左右対称に浮かんでいる。顔は胸の中央。",
+    "transformedDate": "2027-01-01",
+    "transformedTime": "04:00",
+    "image": "images/36.webp"
   }
 ]

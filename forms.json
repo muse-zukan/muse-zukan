@@ -295,5 +295,14 @@
     "transformedDate": "2026-12-31",
     "transformedTime": "04:00",
     "image": "images/33.webp"
+  },
+  {
+    "entryNo": 34,
+    "word": "奈良県",
+    "meaning": "近畿地方の県。奈良盆地や紀伊山地、東大寺・法隆寺などの古都の文化財で知られる",
+    "description": "県の形そのままの大地の姿。北の盆地には大仏殿の屋根と五重塔、南へ行くほど深い山並みが重なっている。",
+    "transformedDate": "2026-12-31",
+    "transformedTime": "12:00",
+    "image": "images/34.webp"
   }
 ]

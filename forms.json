@@ -304,5 +304,14 @@
     "transformedDate": "2026-12-31",
     "transformedTime": "12:00",
     "image": "images/34.webp"
+  },
+  {
+    "entryNo": 35,
+    "word": "カドヘリン",
+    "meaning": "細胞同士をくっつける働きを持つタンパク質。カルシウムイオンの存在下で細胞接着を担う",
+    "description": "二つの細胞の膜のあいだで、向かい合う鎖のような腕同士ががっちり組み合って橋を架けた姿。小さなカルシウムの粒が関節ごとに光っている。",
+    "transformedDate": "2026-12-31",
+    "transformedTime": "20:00",
+    "image": "images/35.webp"
   }
 ]

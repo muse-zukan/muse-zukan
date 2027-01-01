@@ -322,5 +322,14 @@
     "transformedDate": "2027-01-01",
     "transformedTime": "04:00",
     "image": "images/36.webp"
+  },
+  {
+    "entryNo": 37,
+    "word": "ボー",
+    "meaning": "矢を射るための弓。曲がった木の両端に弦を張った武器",
+    "description": "大きくしなった木の弓そのものの姿。片手で弦をつまんで、引けば矢が飛びそうな張り具合で立っている。",
+    "transformedDate": "2027-01-01",
+    "transformedTime": "12:00",
+    "image": "images/37.webp"
   }
 ]

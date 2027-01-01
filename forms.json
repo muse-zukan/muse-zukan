@@ -340,5 +340,14 @@
     "transformedDate": "2027-01-01",
     "transformedTime": "20:00",
     "image": "images/38.webp"
+  },
+  {
+    "entryNo": 39,
+    "word": "筆毛",
+    "meaning": "筆毛（ひつもう）：生えかけの若い羽毛。鞘に包まれたまま伸び、やがて羽が開く",
+    "description": "淡い鞘に包まれた生えかけの羽の姿。先が割れて、ふわりと白い綿毛がほどけ出している。",
+    "transformedDate": "2027-01-02",
+    "transformedTime": "04:00",
+    "image": "images/39.webp"
   }
 ]

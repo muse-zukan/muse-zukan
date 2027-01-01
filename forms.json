@@ -331,5 +331,14 @@
     "transformedDate": "2027-01-01",
     "transformedTime": "12:00",
     "image": "images/37.webp"
+  },
+  {
+    "entryNo": 38,
+    "word": "笛子",
+    "meaning": "笛子（ディーズー）：中国の竹製の横笛。膜孔に薄い膜を貼り、明るく響く音色が特徴",
+    "description": "竹の筒に指穴が並び、両端を赤い糸で巻いた横笛の姿。膜孔の薄い膜が光を受けて、吹けば明るく響きそう。",
+    "transformedDate": "2027-01-01",
+    "transformedTime": "20:00",
+    "image": "images/38.webp"
   }
 ]

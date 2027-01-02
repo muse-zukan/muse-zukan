@@ -358,5 +358,14 @@
     "transformedDate": "2027-01-02",
     "transformedTime": "12:00",
     "image": "images/40.webp"
+  },
+  {
+    "entryNo": 41,
+    "word": "飛越",
+    "meaning": "飛越（ひえつ）：跳び越えること。陸上競技ではハードルを越える動作",
+    "description": "赤い鉢巻を締め、黒白ストライプのハードルを跳び越える瞬間の姿。前の脚を伸ばし、後ろの脚を曲げて空中で一文字に開いている。",
+    "transformedDate": "2027-01-02",
+    "transformedTime": "20:00",
+    "image": "images/41.webp"
   }
 ]

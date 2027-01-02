@@ -349,5 +349,14 @@
     "transformedDate": "2027-01-02",
     "transformedTime": "04:00",
     "image": "images/39.webp"
+  },
+  {
+    "entryNo": 40,
+    "word": "船艇",
+    "meaning": "船艇（せんてい）：船。主に小型の船を指す",
+    "description": "木の船体にマストと帆を立てた帆船そのものの姿。船腹に顔があり、両側の小さな手で風を受けて進みそう。",
+    "transformedDate": "2027-01-02",
+    "transformedTime": "12:00",
+    "image": "images/40.webp"
   }
 ]
